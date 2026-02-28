@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact Us</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+/* BACKGROUND */
+body{
+    height:100vh;
+    background: linear-gradient(-45deg,#ff4b2b,#1e3c72,#ff416c,#2a5298);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+}
+
+/* HEADER */
+header{
+    background:rgba(0,0,0,0.6);
+    padding:15px;
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+}
+
+nav{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ff4b2b;
+}
+
+/* CONTACT BOX */
+.contact-container{
+    width:90%;
+    max-width:500px;
+    backdrop-filter: blur(20px);
+    background: rgba(255,255,255,0.1);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 0 40px rgba(0,0,0,0.2);
+    animation:floatBox 4s ease-in-out infinite;
+
+    /* Center Form */
+    position:absolute;
+    top:55%;
+    left:50%;
+    transform:translate(-50%,-50%);
+}
+
+/* TITLE */
+.contact-container h2{
+    color:#fff;
+    text-align:center;
+    margin-bottom:25px;
+    animation:textGlow 3s infinite;
+}
+
+/* INPUT */
+.input-box{
+    margin:15px 0;
+}
+
+.input-box input,
+.input-box textarea{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    transition:0.4s;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:#000;
+    color:#fff;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    background:#ff4b2b;
+    transform:scale(1.1);
+}
+
+/* ANIMATIONS */
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+@keyframes floatBox{
+    0%,100%{transform:translate(-50%,-50%)}
+    50%{transform:translate(-50%,-60%)}
+}
+
+@keyframes textGlow{
+    0%{text-shadow:0 0 5px #fff;}
+    50%{text-shadow:0 0 20px #ff4b2b;}
+    100%{text-shadow:0 0 5px #fff;}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <nav>
+        <a href="Home.html">Home</a>
+        <a href="SALE.html">SALE</a>
+        <a href="Contact Us .html">Contact Us</a>
+        <a href="CHIFFON DRESS.html">CHIFFON DRESS</a>
+        <a href="ABAYA.html">ABAYA</a>
+        <a href="BOTTOM.html">BOTTOM</a>
+    </nav>
+
+</header>
+
+<div class="contact-container">
+
+<h2>Contact Us</h2>
+
+<div class="input-box">
+<input type="text" id="name" placeholder="Your Name">
+</div>
+
+<div class="input-box">
+<input type="email" id="email" placeholder="Your Email">
+</div>
+
+<div class="input-box">
+<textarea id="message" rows="4" placeholder="Your Message"></textarea>
+</div>
+
+<button onclick="sendMessage()">Send Message</button>
+
+</div>
+
+<script>
+
+function sendMessage(){
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let message = document.getElementById("message").value;
+
+    if(name=="" || email=="" || message==""){
+        alert("Please fill all fields!");
+        return;
+    }
+
+    alert("Message Sent Successfully ✨");
+}
+
+</script>
+
+</body>
+</html>
